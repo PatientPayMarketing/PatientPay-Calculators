@@ -2046,11 +2046,15 @@ h1, h2, h3, h4 {
       results: payload.results,
       displayValues: vars
     };
-    // Fire and forget; never block the user on this
+    // Fire and forget; never block the user on this.
+    // Content-Type is text/plain (a CORS "simple" type) so the browser
+    // does NOT send a preflight OPTIONS request. The body is still JSON
+    // and Make.com parses it the same way. This prevents empty preflight
+    // hits from triggering the scenario.
     try {
       fetch(MAKE_WEBHOOK_URL, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
         body: JSON.stringify(body),
         mode: 'cors',
         keepalive: true
